@@ -5,7 +5,7 @@
 
 **An automated valuation model (AVM) that tells you how far to trust each number.** Give it a home's basic facts, or a CSV of hundreds, and it returns an estimate, an 80% value range, a 0 to 100 confidence score and plain-English warnings. It is tested on later sales it never saw, using the metrics lenders and assessors use (MdAPE, PPE10, FSD, COD).
 
-**Live demo:** <https://chasebuilds.github.io/home-value-model/> (runs in your browser, nothing is uploaded)
+**Live demo:** <https://chasebuilds.github.io/home-value-model/> (runs in your browser, your files are not uploaded)
 
 ![Screenshot of the demo page](docs/screenshot.jpg)
 
