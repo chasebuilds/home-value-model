@@ -3,5 +3,21 @@
   "description": "Automated valuation model done honestly: hedonic and gradient boosting on public housing data, time split, AVM metrics and a confidence score. Not an appraisal.",
   "url": "https://chasebuilds.github.io/home-value-model/",
   "image": "docs/demo.png",
-  "repo": "home-value-model"
+  "repo": "home-value-model",
+  "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Home Value Model",
+    "description": "Automated valuation model with honest evaluation: 6.0% median error and 72.4% of estimates within 10% on 718 held-out sales, against 11.6% and 43.0% for a price-per-square-foot rule. An analysis tool, not an appraisal.",
+    "url": "https://chasebuilds.github.io/home-value-model/",
+    "codeRepository": "https://github.com/chasebuilds/home-value-model",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "@id": "https://chasebuilds.github.io/#person",
+      "name": "Chase Caicedo",
+      "url": "https://chasebuilds.github.io/"
+    }
+  }
 }

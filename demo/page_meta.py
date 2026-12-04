@@ -45,11 +45,18 @@ def apply(site: Path, meta: dict[str, str], repo_root: Path) -> None:
             f'<meta name="twitter:title" content="{e(meta["title"])}">',
             f'<meta name="twitter:description" content="{e(meta["description"])}">',
             f'<meta name="twitter:image" content="{e(url)}demo.png">',
+            f'<link rel="canonical" href="{e(url)}">',
         ]
     )
+    if "jsonld" in meta:
+        # JSON-LD inside <script> must not contain "</" or the tag ends early.
+        ld = json.dumps(meta["jsonld"], indent=1, ensure_ascii=False).replace("</", "<\\/")
+        tags += f'\n<script type="application/ld+json">\n{ld}\n</script>'
     # Drop whatever head metadata was there, then put the new block where <title> was.
     old_meta = r'\s*<meta\s+(name|property)="(description|og:[^"]+|twitter:[^"]+)"[^>]*>'
     text = re.sub(old_meta, "", text)
+    text = re.sub(r'\s*<link rel="canonical"[^>]*>', "", text)
+    text = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", text, flags=re.DOTALL)
     if re.search(r"<title>.*?</title>", text, flags=re.DOTALL):
         text = re.sub(r"<title>.*?</title>", lambda _: tags, text, count=1, flags=re.DOTALL)
     else:
